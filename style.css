@@ -1,0 +1,200 @@
+/* style.css - Green Hangman Theme */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.98);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(76, 175, 80, 0.3);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    border: 4px solid #43a047;
+}
+
+.scoreboard {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1b5e20;
+    background-color: #e8f5e9;
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    letter-spacing: 1px;
+    border: 2px solid #81c784;
+}
+
+.hangmanImage {
+    width: 350px;
+    height: 300px;
+    margin: 20px auto;
+    background-color: #e8f5e9;
+    border: 4px solid #66bb6a;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.25);
+}
+
+.hangmanImage img {
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.wordisplay {
+    font-size: 2.6rem;
+    font-weight: bold;
+    letter-spacing: 10px;
+    margin: 30px 0;
+    color: #2e7d32;
+    min-height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.wordisplay span {
+    display: inline-block;
+    min-width: 36px;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    padding: 8px 4px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border: 1px solid #a5d6a7;
+    transition: all 0.3s ease;
+}
+
+.wordisplay span.revealed {
+    background-color: #b9f6ca;
+    color: #1b5e20;
+    transform: scale(1.12);
+    animation: pop 0.35s ease-out;
+    border-color: #43a047;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1.12); opacity: 1; }
+}
+
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.keyboard button {
+    background: linear-gradient(145deg, #66bb6a, #4caf50);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.35);
+    transition: all 0.2s ease;
+}
+
+.keyboard button:hover:not(:disabled) {
+    background: linear-gradient(145deg, #43a047, #388e3c);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(67, 160, 71, 0.45);
+}
+
+.keyboard button:active {
+    transform: translateY(-1px);
+}
+
+.keyboard button:disabled {
+    background: #b0bec5;
+    color: #78909c;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.keyboard button.correct {
+    background: linear-gradient(145deg, #4e4e4e, #3f3f3f);
+    box-shadow: 0 4px 12px #8a8a8a(73, 73, 73, 0.4);
+    animation: pulse 0.6s ease;
+}
+
+.keyboard button.incorrect {
+    background: linear-gradient(145deg, #e57373, #f44336);
+    box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+        border-width: 3px;
+    }
+
+    .scoreboard {
+        font-size: 1.3rem;
+        padding: 8px 16px;
+    }
+
+    .hangmanImage {
+        width: 250px;
+        height: 250px;
+    }
+
+    .wordisplay {
+        font-size: 2rem;
+        letter-spacing: 6px;
+        gap: 6px;
+    }
+
+    .wordisplay span {
+        min-width: 28px;
+        padding: 6px 2px;
+        font-size: 1.4rem;
+    }
+
+    .keyboard {
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+    }
+
+    .keyboard button {
+        padding: 10px 6px;
+        font-size: 0.95rem;
+    }
+}
